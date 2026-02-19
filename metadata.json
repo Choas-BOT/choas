@@ -1,0 +1,8 @@
+{
+  "name": "CHAOS OS",
+  "description": "A cyberpunk-themed, glitch-aesthetic operating system simulation with an integrated AI Oracle.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

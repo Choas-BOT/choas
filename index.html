@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHAOS OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #000;
+      font-family: 'Share Tech Mono', monospace;
+      cursor: crosshair;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border: 1px solid var(--primary, #00ff00);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary, #00ff00);
+    }
+
+    /* Glitch Animations */
+    @keyframes glitch-anim-1 {
+      0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+      20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+      40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+      60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+      80% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 1px); }
+      100% { clip-path: inset(30% 0 50% 0); transform: translate(1px, -1px); }
+    }
+
+    .glitch-text {
+      position: relative;
+    }
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent; 
+    }
+    .glitch-text::before {
+      left: 2px;
+      text-shadow: -1px 0 #ff00ff;
+      clip-path: inset(0 0 0 0);
+      animation: glitch-anim-1 2s infinite linear alternate-reverse;
+    }
+    .glitch-text::after {
+      left: -2px;
+      text-shadow: -1px 0 #00ffff;
+      clip-path: inset(0 0 0 0);
+      animation: glitch-anim-1 3s infinite linear alternate-reverse;
+    }
+    
+    @keyframes scanline {
+      0% { bottom: 100%; }
+      100% { bottom: -100px; }
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "rxjs": "https://esm.sh/rxjs@^7.8.0?conditions=es2015",
+    "rxjs/operators": "https://esm.sh/rxjs@^7.8.0/operators?conditions=es2015",
+    "rxjs/ajax": "https://esm.sh/rxjs@^7.8.0/ajax?conditions=es2015",
+    "rxjs/webSocket": "https://esm.sh/rxjs@^7.8.0/webSocket?conditions=es2015",
+    "rxjs/testing": "https://esm.sh/rxjs@^7.8.0/testing?conditions=es2015",
+    "rxjs/fetch": "https://esm.sh/rxjs@^7.8.0/fetch?conditions=es2015",
+    "@angular/compiler": "https://esm.sh/@angular/compiler@^18.2.0?external=rxjs",
+    "@angular/platform-browser": "https://esm.sh/@angular/platform-browser@^18.2.0?external=rxjs",
+    "@angular/core": "https://esm.sh/@angular/core@^18.2.0?external=rxjs",
+    "@angular/common": "https://esm.sh/@angular/common@^18.2.0?external=rxjs",
+    "@angular/forms": "https://esm.sh/@angular/forms@^18.2.0?external=rxjs",
+    "mathjs": "https://esm.sh/mathjs@^15.1.1?external=rxjs"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
